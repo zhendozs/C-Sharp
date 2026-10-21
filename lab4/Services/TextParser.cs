@@ -5,12 +5,17 @@ namespace lab4.Services;
 
 public class TextParser
 {
-    // Ищем слова (включая дефисы и апострофы внутри) или знаки препинания
     private static readonly Regex TokenRegex = new(@"[\p{L}\d]+(?:['-][\p{L}\d]+)*|[^\p{L}\d\s]+", RegexOptions.Compiled);
     private static readonly Regex WordCheckRegex = new(@"^[\p{L}\d]", RegexOptions.Compiled);
 
     public Text ParseFile(string filePath)
     {
+        if (!File.Exists(filePath))
+        {
+            Console.WriteLine($"[ОШИБКА] Файл {filePath} не найден!");
+            return new Text();
+        }
+
         string content = File.ReadAllText(filePath);
         return Parse(content);
     }
@@ -20,30 +25,34 @@ public class TextParser
         var text = new Text();
         var currentSentence = new Sentence();
 
-        MatchCollection matches = TokenRegex.Matches(content);
+        string[] lines = content.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
 
-        foreach (Match match in matches)
+        for (int i = 0; i < lines.Length; i++)
         {
-            string val = match.Value;
+            int lineNumber = i + 1;
+            MatchCollection matches = TokenRegex.Matches(lines[i]);
 
-            if (WordCheckRegex.IsMatch(val))
+            foreach (Match match in matches)
             {
-                currentSentence.AddToken(new Word(val));
-            }
-            else
-            {
-                currentSentence.AddToken(new Punctuation(val));
+                string val = match.Value;
 
-                // Если токен содержит знак окончания предложения (. ! ?), завершаем предложение
-                if (val.Contains('.') || val.Contains('!') || val.Contains('?'))
+                if (WordCheckRegex.IsMatch(val))
                 {
-                    text.AddSentence(currentSentence);
-                    currentSentence = new Sentence();
+                    currentSentence.AddToken(new Word(val, lineNumber));
+                }
+                else
+                {
+                    currentSentence.AddToken(new Punctuation(val));
+
+                    if (val.Contains('.') || val.Contains('!') || val.Contains('?'))
+                    {
+                        text.AddSentence(currentSentence);
+                        currentSentence = new Sentence();
+                    }
                 }
             }
         }
 
-        // Если в конце текста не было точки, добавляем оставшиеся токены как последнее предложение
         if (currentSentence.Tokens.Count > 0)
         {
             text.AddSentence(currentSentence);
