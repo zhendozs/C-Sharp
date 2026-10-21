@@ -123,6 +123,41 @@ public class Text
         return stopWords;
     }
 
+    // Построение конкорданса с использованием Dictionary и SortedSet
+    public IDictionary<string, ConcordanceEntry> BuildConcordance()
+    {
+        var dictionary = new Dictionary<string, ConcordanceEntry>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var sentence in Sentences)
+        {
+            foreach (var word in sentence.GetWords())
+            {
+                string key = word.Value.ToLowerInvariant();
+
+                if (!dictionary.TryGetValue(key, out var entry))
+                {
+                    entry = new ConcordanceEntry(key);
+                    dictionary[key] = entry;
+                }
+
+                entry.AddOccurrence(word.LineNumber);
+            }
+        }
+
+        // Возвращаем слова отсортированными по алфавиту
+        return dictionary
+            .OrderBy(kvp => kvp.Key)
+            .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+    }
+
+    public void PrintConcordance()
+    {
+        var concordance = BuildConcordance();
+        foreach (var entry in concordance.Values)
+        {
+            Console.WriteLine(entry);
+        }
+    }
     public override string ToString()
     {
         return string.Join(Environment.NewLine, Sentences.Select(s => s.ToString()));
