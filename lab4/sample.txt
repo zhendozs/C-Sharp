@@ -1,0 +1,3 @@
+Code is read much more often than it is written. Clean code is simple and direct.
+Simple code is easy to test and easy to maintain.
+Where is the clean code that we wrote yesterday?
