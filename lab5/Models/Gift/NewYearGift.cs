@@ -38,7 +38,7 @@ public class NewYearGift
 
     public void PrintDetails()
     {
-        Console.WriteLine($"--- {Title} (Всего сладостей: {_items.Count}, Общий вес: {GetTotalWeight():F1} г) ---");
+        Console.WriteLine($" {Title} (Всего сладостей: {_items.Count}, Общий вес: {GetTotalWeight():F1} г)");
         for (int i = 0; i < _items.Count; i++)
         {
             Console.WriteLine($"{i + 1}. {_items[i]}");
