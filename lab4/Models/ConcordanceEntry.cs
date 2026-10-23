@@ -19,7 +19,6 @@ public class ConcordanceEntry
 
     public override string ToString()
     {
-        // Форматирование с точками как в примере задания: "word..................4: 1 2 3"
         string dots = new string('.', Math.Max(2, 26 - Word.Length));
         string lines = string.Join(" ", LineNumbers);
         return $"{Word}{dots}{Count}: {lines}";

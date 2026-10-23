@@ -15,22 +15,18 @@ public class NewYearGift
         _items.Add(item);
     }
 
-    // Определение общего веса подарка
     public double GetTotalWeight() => _items.Sum(s => s.Weight);
 
-    // Сортировка конфет в подарке по весу (возрастание)
     public void SortByWeight()
     {
         _items.Sort((a, b) => a.Weight.CompareTo(b.Weight));
     }
 
-    // Сортировка конфет в подарке по содержанию сахара (возрастание)
     public void SortBySugar()
     {
         _items.Sort((a, b) => a.SugarContent.CompareTo(b.SugarContent));
     }
 
-    // Найти сладости в подарке, соответствующие заданному диапазону содержания сахара
     public IEnumerable<Sweet> FindBySugarRange(double minSugar, double maxSugar)
     {
         return _items.Where(s => s.SugarContent >= minSugar && s.SugarContent <= maxSugar);

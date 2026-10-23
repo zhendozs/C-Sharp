@@ -22,19 +22,16 @@ public class Text
             Sentences.Add(sentence);
     }
 
-    // 1. Предложения в порядке возрастания количества слов
     public IEnumerable<Sentence> GetSentencesByWordCount()
     {
         return Sentences.OrderBy(s => s.WordCount);
     }
 
-    // 2. Предложения в порядке возрастания длины предложения
     public IEnumerable<Sentence> GetSentencesByLength()
     {
         return Sentences.OrderBy(s => s.Length);
     }
 
-    // 3. Во всех вопросительных предложениях найти слова заданной длины (без повторов)
     public IEnumerable<string> GetUniqueWordsInQuestions(int length)
     {
         return Sentences
@@ -45,7 +42,6 @@ public class Text
             .Distinct();
     }
 
-    // 4. Удалить из текста все слова заданной длины, начинающиеся с согласной буквы
     public void RemoveWordsStartingWithConsonant(int length)
     {
         foreach (var sentence in Sentences)
@@ -58,7 +54,6 @@ public class Text
         }
     }
 
-    // 5. В некотором предложении заменить слова заданной длины на указанную подстроку
     public void ReplaceWordsInSentence(int sentenceIndex, int wordLength, string replacement)
     {
         if (sentenceIndex < 0 || sentenceIndex >= Sentences.Count)
@@ -74,7 +69,6 @@ public class Text
         }
     }
 
-    // 6. Удалить стоп-слова из текста
     public void RemoveStopWords(HashSet<string> stopWords)
     {
         foreach (var sentence in Sentences)
@@ -84,12 +78,11 @@ public class Text
         }
     }
 
-    // 7. Экспортировать текстовый объект в XML-документ
     public void ExportToXml(string filePath)
     {
         var serializer = new XmlSerializer(typeof(Text));
         var namespaces = new XmlSerializerNamespaces();
-        namespaces.Add(string.Empty, string.Empty); // Убираем лишние xmlns-атрибуты как на скриншоте
+        namespaces.Add(string.Empty, string.Empty);
 
         var settings = new XmlWriterSettings
         {
@@ -123,7 +116,6 @@ public class Text
         return stopWords;
     }
 
-    // Построение конкорданса с использованием Dictionary и SortedSet
     public IDictionary<string, ConcordanceEntry> BuildConcordance()
     {
         var dictionary = new Dictionary<string, ConcordanceEntry>(StringComparer.OrdinalIgnoreCase);
@@ -144,7 +136,6 @@ public class Text
             }
         }
 
-        // Возвращаем слова отсортированными по алфавиту
         return dictionary
             .OrderBy(kvp => kvp.Key)
             .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);

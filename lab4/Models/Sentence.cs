@@ -9,12 +9,11 @@ public class Sentence
     [XmlIgnore]
     public List<Token> Tokens { get; set; } = new();
 
-    // Свойство специально для генерации XML точно по примеру из задания (только слова)
     [XmlElement("word")]
     public List<string> XmlWords
     {
         get => Tokens.OfType<Word>().Select(w => w.Value).ToList();
-        set { } // Пустой сеттер нужен для работы XmlSerializer
+        set { }
     }
 
     public Sentence() { }
@@ -40,7 +39,6 @@ public class Sentence
         {
             if (i > 0)
             {
-                // Не ставим пробел перед знаками препинания (кроме тире)
                 if (Tokens[i] is Word || (Tokens[i] is Punctuation p && p.Value == "-"))
                 {
                     sb.Append(' ');

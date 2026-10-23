@@ -3,7 +3,6 @@ using lab5.Models.Sweets;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-// 1. Конструирование детского подарка с помощью Builder
 var builder = new NewYearGiftBuilder();
 
 NewYearGift gift = builder
@@ -16,17 +15,14 @@ NewYearGift gift = builder
     .AddSweet(new Waffle("Артек", weight: 45.0, sugarContent: 42.0, layersCount: 5))
     .Build();
 
-// 2. Вывод состава и общего веса собранного подарка
 gift.PrintDetails();
 Console.WriteLine($"\n ИТОГОВЫЙ ВЕС ПОДАРКА: {gift.GetTotalWeight():F1} грамм\n");
 
-// 3. Сортировка сладостей в подарке по весу
 Console.WriteLine("СЛАДОСТИ ПОСЛЕ СОРТИРОВКИ ПО ВЕСУ (по возрастанию)");
 gift.SortByWeight();
 gift.PrintDetails();
 Console.WriteLine();
 
-// 4. Поиск сладостей по заданному диапазону содержания сахара
 double minSugar = 40.0;
 double maxSugar = 60.0;
 

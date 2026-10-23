@@ -39,7 +39,7 @@ public class NewYearGiftBuilder
     public NewYearGift Build()
     {
         var result = _gift;
-        _gift = new NewYearGift(); // сброс строителя для возможности повторного использования
+        _gift = new NewYearGift();
         return result;
     }
 }

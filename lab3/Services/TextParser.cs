@@ -5,7 +5,6 @@ namespace lab3.Services;
 
 public class TextParser
 {
-    // Ищем слова (включая дефисы и апострофы внутри) или знаки препинания
     private static readonly Regex TokenRegex = new(@"[\p{L}\d]+(?:['-][\p{L}\d]+)*|[^\p{L}\d\s]+", RegexOptions.Compiled);
     private static readonly Regex WordCheckRegex = new(@"^[\p{L}\d]", RegexOptions.Compiled);
 
@@ -34,7 +33,6 @@ public class TextParser
             {
                 currentSentence.AddToken(new Punctuation(val));
 
-                // Если токен содержит знак окончания предложения (. ! ?), завершаем предложение
                 if (val.Contains('.') || val.Contains('!') || val.Contains('?'))
                 {
                     text.AddSentence(currentSentence);
@@ -43,7 +41,6 @@ public class TextParser
             }
         }
 
-        // Если в конце текста не было точки, добавляем оставшиеся токены как последнее предложение
         if (currentSentence.Tokens.Count > 0)
         {
             text.AddSentence(currentSentence);

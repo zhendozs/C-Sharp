@@ -2,7 +2,7 @@ namespace lab5.Models.Sweets;
 
 public class ChocolateCandy : Candy
 {
-    public string ChocolateType { get; } // "Темный", "Молочный", "Белый"
+    public string ChocolateType { get; }
     public double CocoaPercentage { get; }
 
     public ChocolateCandy(string name, double weight, double sugarContent, string chocolateType, double cocoaPercentage)

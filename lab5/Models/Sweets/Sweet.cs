@@ -3,8 +3,8 @@ namespace lab5.Models.Sweets;
 public abstract class Sweet
 {
     public string Name { get; }
-    public double Weight { get; }        // в граммах
-    public double SugarContent { get; }  // в процентах (0 - 100%)
+    public double Weight { get; }
+    public double SugarContent { get; }
 
     protected Sweet(string name, double weight, double sugarContent)
     {
