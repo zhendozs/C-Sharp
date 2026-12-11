@@ -16,7 +16,7 @@ public class Text
 
     public Text() { }
 
-    public void AddSentence(Sentence sentence)
+    public void AddSentence(Sentence sentence) //проверяет если ли токены и + 
     {
         if (sentence.Tokens.Count > 0)
             Sentences.Add(sentence);
@@ -24,17 +24,17 @@ public class Text
 
     public IEnumerable<Sentence> GetSentencesByWordCount()
     {
-        return Sentences.OrderBy(s => s.WordCount);
+        return Sentences.OrderBy(s => s.WordCount); //сортирует по возрастанию числаа слов
     }
 
     public IEnumerable<Sentence> GetSentencesByLength()
     {
-        return Sentences.OrderBy(s => s.Length);
+        return Sentences.OrderBy(s => s.Length); //сортирует по возрастанию числа символов
     }
 
     public IEnumerable<string> GetUniqueWordsInQuestions(int length)
     {
-        return Sentences
+        return Sentences //находит ? предложения и выбирает уникальные слова 
             .Where(s => s.IsInterrogative)
             .SelectMany(s => s.GetWords())
             .Where(w => w.Length == length)
@@ -44,7 +44,7 @@ public class Text
 
     public void RemoveWordsStartingWithConsonant(int length)
     {
-        foreach (var sentence in Sentences)
+        foreach (var sentence in Sentences) //удаляет слова где первая бууква согл
         {
             sentence.Tokens.RemoveAll(t =>
                 t is Word w &&
@@ -56,6 +56,7 @@ public class Text
 
     public void ReplaceWordsInSentence(int sentenceIndex, int wordLength, string replacement)
     {
+        //находит слова и заменяет на строку 
         if (sentenceIndex < 0 || sentenceIndex >= Sentences.Count)
             throw new ArgumentOutOfRangeException(nameof(sentenceIndex), "Индекс предложения вне диапазона.");
 
@@ -71,6 +72,7 @@ public class Text
 
     public void RemoveStopWords(HashSet<string> stopWords)
     {
+        // удаляет слова входщие в стоп слова
         foreach (var sentence in Sentences)
         {
             sentence.Tokens.RemoveAll(t =>
@@ -80,6 +82,7 @@ public class Text
 
     public void ExportToXml(string filePath)
     {
+        //переделывает в xml файл 
         var serializer = new XmlSerializer(typeof(Text));
         var namespaces = new XmlSerializerNamespaces();
         namespaces.Add(string.Empty, string.Empty);
@@ -98,6 +101,7 @@ public class Text
 
     public static HashSet<string> LoadStopWords(params string[] filePaths)
     {
+        //считывает стоп слова из файлов
         var stopWords = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var path in filePaths)
         {
@@ -116,7 +120,7 @@ public class Text
         return stopWords;
     }
 
-    public override string ToString()
+    public override string ToString() //все в одну строку делает 
     {
         return string.Join(Environment.NewLine, Sentences.Select(s => s.ToString()));
     }

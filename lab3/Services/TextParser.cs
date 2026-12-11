@@ -10,16 +10,18 @@ public class TextParser
 
     public Text ParseFile(string filePath)
     {
+        //считывает текст и передает в Parse 
         string content = File.ReadAllText(filePath);
         return Parse(content);
     }
 
     public Text Parse(string content)
     {
+        //разбивает строку на слова и знаки, формируя итоговый текст
         var text = new Text();
         var currentSentence = new Sentence();
 
-        MatchCollection matches = TokenRegex.Matches(content);
+        MatchCollection matches = TokenRegex.Matches(content); //находит все токены в тесте 
 
         foreach (Match match in matches)
         {

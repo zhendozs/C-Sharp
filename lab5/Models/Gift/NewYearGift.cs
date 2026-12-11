@@ -7,7 +7,7 @@ public class NewYearGift
     public string Title { get; set; } = "Новогодний подарок";
     private readonly List<Sweet> _items = new();
 
-    public IReadOnlyList<Sweet> Items => _items.AsReadOnly();
+    public IReadOnlyList<Sweet> Items => _items.AsReadOnly(); // позволяет коду читать элементы, но запрещает вызывать методы
 
     public void Add(Sweet item)
     {

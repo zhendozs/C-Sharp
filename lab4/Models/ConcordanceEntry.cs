@@ -13,12 +13,14 @@ public class ConcordanceEntry
 
     public void AddOccurrence(int lineNumber)
     {
+        //увеличивает счетчик вхождения слова 
         Count++;
         LineNumbers.Add(lineNumber);
     }
 
     public override string ToString()
     {
+        //данные -> строка
         string dots = new string('.', Math.Max(2, 26 - Word.Length));
         string lines = string.Join(" ", LineNumbers);
         return $"{Word}{dots}{Count}: {lines}";
