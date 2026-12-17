@@ -1,0 +1,48 @@
+@{ ViewData["Title"] = "Главная страница"; }
+<h1>Лабораторная работа 1</h1>
+<h2>@ViewData["Text"]</h2>
+<h3>Список</h3>
+<ol type="A">
+    @for (int i = 1; i < 3; i++)
+    {
+        <li>элемент @i списка</li>
+    }
+</ol>
+<hr />
+<h3>Форма</h3>
+<form method="get">
+    <div class="row mb-2">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-10">
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="chk1" id="chk1" /><label class="form-check-label" for="chk1">Чек-бокс 1</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="chk2" id="chk2" /><label class="form-check-label" for="chk2">Чек-бокс 2</label></div>
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-10">
+            @foreach (var n in new[] { 1, 2, 3 })
+            {
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="radio" id="r@(n)" value="@n" checked="@(n == 1)" />
+                    <label class="form-check-label" for="r@(n)">Радио-@n</label>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="row mb-2">
+        <label class="col-sm-2 col-form-label">Список:</label>
+        <div class="col-sm-10">
+            <select name="lst" class="form-select" asp-items="@(ViewData["Lst"] as SelectList)"></select>
+        </div>
+    </div>
+    <div class="row mb-2">
+        <label class="col-sm-2 col-form-label">Логин:</label>
+        <div class="col-sm-10"><input type="text" name="login" class="form-control" placeholder="Введите имя" /></div>
+    </div>
+    <div class="row mb-3">
+        <label class="col-sm-2 col-form-label">Пароль:</label>
+        <div class="col-sm-10"><input type="password" name="pass" class="form-control" placeholder="Введите пароль" /></div>
+    </div>
+    <button type="submit" class="btn btn-info">Отправить</button>
+</form>
