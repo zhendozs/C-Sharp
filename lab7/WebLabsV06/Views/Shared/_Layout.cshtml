@@ -11,28 +11,11 @@
 <body>
     <header>
         <nav class="navbar navbar-expand-md navbar-dark bg-dark px-3">
+            <!-- меню сайта -->
             <a class="navbar-brand" asp-controller="Home" asp-action="Index">WebLabsV06</a>
-            <div class="navbar-nav">
-                <a class="nav-item nav-link active" asp-controller="Home" asp-action="Index">Lab 2</a>
-                <a class="nav-item nav-link" asp-controller="Product" asp-action="Index">Каталог</a>
-                <a class="nav-item nav-link" asp-area="Admin" asp-page="/Index">Администрирование</a>
-            </div>
-            <a asp-controller="Cart" asp-action="Index" class="navbar-text ms-auto">
-                00,0 руб <i class="fas fa-shopping-cart nav-color"></i> (0)
-            </a>
-            <div class="dropdown ms-4 nav-color">
-                <div class="dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="~/images/avatar.svg" width="30" alt="User" class="rounded" />
-                </div>
-                <div class="dropdown-menu dropdown-menu-end">
-                    <div class="dropdown-item-text">
-                        <img src="~/images/avatar.svg" width="50" alt="User" class="rounded" /> user@mail.ru
-                    </div>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
-                    <a class="dropdown-item" href="#">Log off</a>
-                </div>
-            </div>
+            @await Component.InvokeAsync("Menu")
+            <!-- Информация пользователя -->
+            <partial name="_UserPartial" />
         </nav>
     </header>
     <main class="container pb-5 mb-5">
