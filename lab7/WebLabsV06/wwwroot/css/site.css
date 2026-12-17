@@ -1,0 +1,4 @@
+header, footer { background-color: #343a40; }
+.nav-color { color: rgba(255, 255, 255, 0.5); }
+/* Лаб. 3: стиль активного пункта меню */
+.navbar .nav-link.active { color: #fff; font-weight: 600; border-bottom: 2px solid #0dcaf0; }
