@@ -1,14 +1,33 @@
-@await Component.InvokeAsync("Cart")
-<div class="dropdown ms-4 nav-color">
-    <div class="dropdown-toggle" id="dropdownMenuButton" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-        <img src="~/images/avatar.svg" width="30" alt="User" class="rounded" />
-    </div>
-    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-        <div class="dropdown-item-text">
-            <img src="~/images/avatar.svg" width="50" alt="User" class="rounded" /> user@mail.ru
+@using Microsoft.AspNetCore.Identity
+@using WebLabsV06.DAL.Entities
+@inject SignInManager<ApplicationUser> signInManager
+
+@if (signInManager.IsSignedIn(User))
+{
+    @await Component.InvokeAsync("Cart")
+    <div class="dropdown ms-4 nav-color">
+        <div class="dropdown-toggle" id="dropdownMenuButton" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="~/images/avatar.svg" width="30" alt="User" class="rounded" />
         </div>
-        <div class="dropdown-divider"></div>
-        <a class="dropdown-item" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
-        <a class="dropdown-item" href="#">Log off</a>
+        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+            <div class="dropdown-item-text">
+                <img src="~/images/avatar.svg" width="50" alt="User" class="rounded" />
+                @User.Identity.Name
+            </div>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
+            <form method="post" asp-area="Identity" asp-page="/Account/Logout"
+                  asp-route-returnurl="@ViewContext.HttpContext.Request.Path">
+                <input type="submit" value="Log off" class="dropdown-item" />
+            </form>
+        </div>
     </div>
-</div>
+}
+else
+{
+    <ul class="navbar-nav ms-auto flex-row">
+        <li><a class="nav-link px-2" asp-area="Identity" asp-page="/Account/Login">Войти</a></li>
+        <li><a class="nav-link px-2" asp-area="Identity" asp-page="/Account/Register">Зарегистрироваться</a></li>
+    </ul>
+}
