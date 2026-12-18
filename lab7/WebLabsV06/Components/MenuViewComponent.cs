@@ -9,7 +9,6 @@ public class MenuViewComponent : ViewComponent
         new MenuItem { Controller = "Home", Action = "Index", Text = "Главная" },
         new MenuItem { Controller = "Product", Action = "Index", Text = "Каталог" },
         new MenuItem { IsPage = true, Area = "Admin", Page = "/Index", Text = "Администрирование" },
-        new MenuItem { Controller = "Lab", Action = "Index", Text = "Лабы 1–2" }
     };
 
     public IViewComponentResult Invoke()
