@@ -1,2 +1,19 @@
-@{ ViewData["Title"] = "Каталог"; }
+@model List<Book>
+@{
+    ViewData["Title"] = "Каталог";
+    var genre = ViewData["Genre"] as string;
+}
 <h2>Каталог</h2>
+<div class="mb-3">
+    <a class="btn btn-sm @(genre == null ? "btn-dark" : "btn-outline-dark")" asp-action="Index">Все</a>
+    @foreach (var g in BookCatalog.Genres)
+    {
+        <a class="btn btn-sm @(genre == g ? "btn-dark" : "btn-outline-dark")" asp-action="Index" asp-route-genre="@g">@g</a>
+    }
+</div>
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    @foreach (var book in Model)
+    {
+        <partial name="_BookCard" model="book" />
+    }
+</div>

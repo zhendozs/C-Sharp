@@ -1,0 +1,17 @@
+@model Book
+<div class="col">
+    <div class="card h-100 shadow-sm">
+        <div class="d-flex align-items-center justify-content-center text-white p-3 text-center"
+             style="height:150px;background:hsl(@(Model.Id * 47 % 360),45%,35%)">
+            <span class="fw-semibold">@Model.Title</span>
+        </div>
+        <div class="card-body">
+            <h6 class="card-title mb-1">@Model.Title</h6>
+            <div class="text-muted small mb-2">@Model.Author · @Model.Genre</div>
+            <p class="card-text small">@Model.Description</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+            <b>@Model.Price.ToString("0") ₽</b>
+        </div>
+    </div>
+</div>
