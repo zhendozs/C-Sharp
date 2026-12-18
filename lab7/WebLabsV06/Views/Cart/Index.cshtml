@@ -1,2 +1,43 @@
-@{ ViewData["Title"] = "Корзина"; }
+@model List<CartLine>
+@{
+    ViewData["Title"] = "Корзина";
+    var total = Model.Sum(l => l.Book.Price * l.Count);
+}
 <h2>Корзина</h2>
+@if (!Model.Any())
+{
+    <p>Корзина пуста. <a asp-controller="Product" asp-action="Index">Перейти в каталог</a></p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead><tr><th>Книга</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var line in Model)
+            {
+                <tr>
+                    <td>@line.Book.Title<br /><small class="text-muted">@line.Book.Author</small></td>
+                    <td>@line.Book.Price.ToString("0") ₽</td>
+                    <td>@line.Count</td>
+                    <td>@((line.Book.Price * line.Count).ToString("0")) ₽</td>
+                    <td>
+                        <form method="post" asp-action="Remove" asp-route-id="@line.Book.Id">
+                            <button class="btn btn-sm btn-outline-danger">Убрать</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p class="fs-5">Итого: <b>@total.ToString("0") ₽</b></p>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <form method="post" asp-action="Checkout">
+            <button class="btn btn-info">Оформить заказ</button>
+        </form>
+    }
+    else
+    {
+        <p><a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="/Cart">Войдите</a>, чтобы оформить заказ.</p>
+    }
+}

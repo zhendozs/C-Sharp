@@ -1,2 +1,19 @@
+@model List<Book>
 @{ ViewData["Title"] = "Мои товары"; }
 <h2>Мои товары</h2>
+@if (!Model.Any())
+{
+    <p>Вы ещё ничего не заказывали. <a asp-controller="Product" asp-action="Index">Выбрать книги</a></p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var book in Model)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@book.Title <small class="text-muted">— @book.Author</small></span>
+                <b>@book.Price.ToString("0") ₽</b>
+            </li>
+        }
+    </ul>
+}

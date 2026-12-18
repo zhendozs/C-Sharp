@@ -15,5 +15,10 @@ public class ProductController : Controller
     }
 
     [Authorize]
-    public IActionResult UserProducts() => View();
+    public IActionResult UserProducts()
+    {
+        var ids = CartStore.Orders.TryGetValue(User.Identity.Name, out var orders) ? orders : new List<int>();
+        var books = ids.Select(BookCatalog.Find).Where(b => b != null).ToList();
+        return View(books);
+    }
 }

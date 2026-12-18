@@ -1,4 +1,5 @@
+@model CartInfo
 <a asp-controller="Cart" asp-action="Index" class="navbar-text ms-auto">
-    00,0 руб.(0)
+    @Model.Total.ToString("0") руб.(@Model.Count)
     <i class="fa fa-shopping-cart nav-color"></i>
 </a>
