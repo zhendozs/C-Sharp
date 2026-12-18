@@ -2,4 +2,10 @@
 @model IndexModel
 @{ ViewData["Title"] = "Администрирование"; }
 <h2>Администрирование</h2>
-<p>Страница доступна только роли admin.</p>
+<p>Зарегистрированные пользователи (всего: @Model.Users.Count):</p>
+<ul class="list-group">
+    @foreach (var email in Model.Users)
+    {
+        <li class="list-group-item">@email</li>
+    }
+</ul>
